@@ -1,0 +1,89 @@
+Personal Organizer Pro - Enhanced v2.0: Detailed Feature List and README
+Below, I've prepared a detailed feature list extracted and summarized from the provided HTML document. This is followed by a complete README.md file content, which you can copy into a Markdown file for your project repository or documentation.
+Detailed Feature List
+The "Personal Organizer Pro - Enhanced v2.0" is a comprehensive, standalone HTML-based web application for personal organization, focusing on finance tracking, task management, and shopping lists. It uses local storage for data persistence and includes modern UI elements like charts, modals, and notifications. Here's a breakdown of its key features by section:
+1. General App Features
+
+User Interface and Themes: Responsive design with light/dark mode toggle. Gradient-based styling for visual appeal. Supports mobile views with adjusted layouts.
+Navigation Tabs: Tabs for Dashboard, Income, Spending, To-Do, Shopping, and Settings. Each tab has notification badges (e.g., for pending tasks or items).
+Security: PIN-based lock screen for app access. Configurable in settings.
+Data Management: Auto-save every 2 minutes with visual indicator. Undo/Redo functionality for changes. Backup data to JSON file; restore from JSON (with merge or replace options). Clear all data or reset settings to defaults.
+Notifications: Browser notifications for task and shopping reminders (configurable reminder time in minutes). Permission request and test notification feature.
+File Attachments: Upload images or PDFs to income, spending, or tasks. Preview images in modals; view PDFs in new tabs.
+Bulk Actions: Select multiple items in tables for bulk delete. Bulk import from CSV for income, spending, todos, and shopping.
+Export Options: Export data to Excel (XLSX), CSV, or PDF for each section.
+History and Undo: Maintains change history for undo/redo across all data types.
+Developer Footer: Displays developer info (Santosh Phuyal, email, contact) at the bottom of tabs.
+
+2. Dashboard Tab
+
+Stats Cards: Displays monthly income, spending, net balance, pending tasks, shopping items, and upcoming reminders. Includes change indicators (e.g., surplus/deficit).
+Quick Actions: Buttons to quickly add income, expense, task, or shopping item (switches tabs and opens modals).
+Budget Overview: Shows monthly budget limit, spent amount, remaining, and percentage usage with progress bar (color-coded: green <80%, yellow 80-100%, red >100%). Budget alerts if over 80%.
+Charts:
+
+Income vs Expense (bar chart, last 6 months).
+Spending by Category (doughnut chart).
+7-Day Trend (line chart for daily income/expense).
+
+
+Recent Activities: List of last 10 activities (income added, expense, task completed, etc.) with icons and dates.
+Upcoming Tasks: List of next 5 tasks with due dates, priorities, and days until due (color-coded for overdue/today/tomorrow).
+Reminder Alerts: Box for upcoming reminders (today/tomorrow) for tasks and shopping items.
+
+3. Income Tab
+
+Quick Add: Form for amount, category, source.
+Filters/Search: Search by text; filter by category, date range.
+Summary Stats: Total income, monthly, average, entry count.
+Table View: Lists date, source, category, amount, documents, actions (edit/delete). Select checkboxes for bulk actions.
+Modals: Add/edit income with date, source, category, amount, notes, file uploads.
+Categories: Configurable (defaults: Salary, Freelance, etc.).
+Empty State: Friendly message if no data.
+
+4. Spending Tab
+
+Quick Add: Form for amount, category, payment method.
+Filters/Search: Search by text; filter by category, payment method, date range.
+Table View: Lists date, description, category, amount, payment, documents, actions. Bulk actions supported.
+Modals: Add/edit expense with date, description, category, amount, payment method, notes, files.
+Categories/Payments: Configurable (defaults: Food, Transport; Cash, Credit Card, etc.).
+Empty State: Friendly message if no data.
+
+5. To-Do Tab
+
+Quick Add: Form for title, priority, category.
+Filters/Search: Search by text; filter by category, priority (high/medium/low), status (pending/completed).
+Summary Stats: Total tasks, completed, pending, completion rate (%).
+Table View: Lists checkbox (complete), title, category, priority (badges), due date, reminder icon, actions. Sorts by priority and due date. Hides completed if configured.
+Modals: Add/edit task with title, category, priority, due date, reminder datetime, notes, files.
+Features: Mark complete (strikethrough). Reminders trigger notifications.
+Categories: Configurable (defaults: Work, Personal, etc.).
+Empty State: Friendly message if no data.
+
+6. Shopping Tab
+
+Quick Add: Form for name, quantity, category.
+Filters/Search: Search by text; filter by category, status (purchased/pending).
+Summary Stats: Total items, pending, purchased, estimated total cost.
+Table View: Lists checkbox (purchased), name, quantity, category, est. price, reminder, actions. Hides purchased if configured.
+Modals: Add/edit item with name, quantity, category, est. price, reminder, notes. If purchased: actual price and option to auto-add to spending.
+Features: Marking purchased prompts for actual price and auto-adds expense (multiplied by quantity).
+Categories: Configurable (defaults: Groceries, Electronics, etc.).
+Empty State: Friendly message if no data.
+
+7. Settings Tab
+
+Grid Layout: Sections for categories (income, spending, payments, todos, shopping), budget (limit, alert toggle), currency symbol, defaults (category, payment, priority), display options (show completed/purchased), auto-backup, notifications (enable, reminder minutes), theme, PIN (enable, set code).
+Tag Inputs: For managing categories (add/remove).
+Buttons: Test notification, show data stats, clear all data, reset defaults.
+
+8. Technical Details
+
+Data Storage: Uses localStorage for persistence (JSON format).
+Libraries: Chart.js for charts, jsPDF for PDF export, XLSX for Excel/CSV.
+Performance: Stateful code with auto-save. Handles large data without internet (offline-capable).
+Accessibility: Keyboard-friendly inputs, semantic HTML.
+Browser Compatibility: Modern browsers (uses ES6+ features).
+
+This app is fully client-side, no server required.
