@@ -1,3 +1,44 @@
+Personal Organizer Pro — v3.0 ADDITIONS (2026)
+================================================
+(The v2.0 feature list / README draft follows below and is kept for reference.)
+
+A. Bikram Sambat (BS) calendar
+   - Exact BS 2000-2199 <-> AD conversion from data/bs_calendar_2000_2199.csv
+     (attested through BS 2083, projection through 2099, extrapolation after).
+   - AD/BS toggle on EVERY date & datetime input, plus a global header toggle.
+   - BS year/month/day picker with Today button, month-length-aware days, and
+     the converted AD date shown as a hint. Values always stored as AD dates.
+   - BS-aware display (English / ISO / Nepali digits), optional dual AD+BS dates.
+   - BS-aware periods for dashboard stats, budgets, charts and insights.
+   - BS monthly recurrence; BS dates accepted in Smart Entry and CSV import;
+     BS date column added to CSV/Excel/PDF exports.
+
+B. Quick Entry & Smart Entry (offline "AI")
+   - Upgraded Quick Add forms: date, description, est. price, Enter-to-submit,
+     validation, duplicate warnings and smart reset.
+   - Floating Quick Entry / Ctrl+K Smart Entry modal: one plain-English or
+     Nepali line -> type, amount, date (relative, AD, BS, Nepali digits), time,
+     category (keyword + history + learned corrections), priority, payment
+     method, quantity and recurrence, with a live confidence/preview panel.
+
+C. Recurring entries
+   - Daily / weekly / monthly AD / monthly BS / yearly rules; auto-generated
+     occurrences on app open, pause/resume/delete, no duplicates.
+
+D. Smart Insights (offline)
+   - Savings rate, budget pace, top category, period-over-period change,
+     overdue tasks, planned purchases, unusual-spend detection, calendar tier.
+
+E. Recommended extras & fixes
+   - Keyboard shortcuts (Ctrl+K / Ctrl+Z / Ctrl+Y / Esc / Enter), live nav badges,
+     offline CDN fallbacks, CSV escaping + formula-injection guard + header-aware
+     import, hashed PIN, backup validation, XSS escaping everywhere, local-time
+     dates, fixed undo/redo, fixed quick actions, fixed bulk delete for tasks,
+     fixed duplicate shopping expenses, unique IDs, dead beforeunload prompt
+     removed, and 50 jsdom regression tests (tests/run-tests.js).
+
+------------------------------------------------------------------------
+
 Personal Organizer Pro - Enhanced v2.0: Detailed Feature List and README
 Below, I've prepared a detailed feature list extracted and summarized from the provided HTML document. This is followed by a complete README.md file content, which you can copy into a Markdown file for your project repository or documentation.
 Detailed Feature List
