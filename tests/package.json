@@ -1,0 +1,12 @@
+{
+  "name": "personal-organizer-pro-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Headless DOM smoke/regression tests for index.html",
+  "scripts": {
+    "test": "node run-tests.js && node cdn-tests.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.0"
+  }
+}
