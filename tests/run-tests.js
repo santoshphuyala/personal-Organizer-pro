@@ -360,6 +360,7 @@ async function main() {
         ev('applyDisplaySettings()');
         ok(ev("appData.settings.bsDisplayStyle === 'nepali'"));
         contains(ev('formatDate("2026-12-11")'), 'मंसिर');
+        contains(el('headerDate').textContent, 'मंसिर');
         el('bsDisplayStyle').value = 'english';
         el('showBothDates').checked = false;
         ev('applyDisplaySettings()');
@@ -385,7 +386,63 @@ async function main() {
         w.eval("appData.settings.pinEnabled = false; appData.settings.pinCode = ''; saveData();");
     });
 
-    console.log('\n7. Final health');
+    console.log('\n8. Three-row responsive navigation & visual refresh');
+    const css = d.querySelector('style').textContent;
+    check('six tabs live in one 3-row x 2-column nav grid', () => {
+        const grid = d.querySelector('.nav-grid');
+        ok(grid, 'missing .nav-grid');
+        const tabs = [...grid.querySelectorAll('.nav-tab')];
+        eq(tabs.map(t => t.dataset.tab), ['dashboard', 'income', 'spending', 'todo', 'shopping', 'settings']);
+        ok(tabs.every(t => t.type === 'button'), 'nav buttons should have type=button');
+        contains(css, 'grid-template-columns: repeat(2, minmax(0, 1fr))');
+        contains(css, 'grid-template-rows: repeat(3, minmax(0, auto))');
+    });
+    check('nav never scrolls horizontally and tab labels can wrap', () => {
+        const navRules = [...css.matchAll(/\.nav-tabs\s*\{([^}]*)\}/g)];
+        const scrolling = navRules.filter(m => m[1].includes('overflow-x: auto')).pop();
+        const visible = navRules.filter(m => m[1].includes('overflow: visible')).pop();
+        ok(scrolling && visible, 'missing a nav overflow rule');
+        ok(visible.index > scrolling.index, 'the horizontal-scroll nav rule must be overridden');
+        ok(!navRules.slice(navRules.indexOf(visible) + 1).some(m => m[1].includes('overflow-x: auto')),
+            'a later nav rule re-enables horizontal scrolling');
+
+        const tabRules = [...css.matchAll(/(?:^|\n)\s*\.nav-tab\s*\{([^}]*)\}/g)];
+        const nowrap = tabRules.filter(m => m[1].includes('white-space: nowrap')).pop();
+        const wrap = tabRules.filter(m => m[1].includes('white-space: normal')).pop();
+        ok(nowrap && wrap, 'missing a nav-tab white-space rule');
+        ok(wrap.index > nowrap.index, 'nowrap tab labels must be overridden');
+        contains(css, 'body { overflow-x: clip; }');
+
+        const navStyle = w.getComputedStyle(d.querySelector('.nav-tabs'));
+        const gridStyle = w.getComputedStyle(d.querySelector('.nav-grid'));
+        eq(navStyle.overflowX, 'visible');
+        eq(gridStyle.display, 'grid');
+        eq(gridStyle.gridTemplateColumns, 'repeat(2, minmax(0, 1fr))');
+        eq(gridStyle.gridTemplateRows, 'repeat(3, minmax(0, auto))');
+        eq(w.getComputedStyle(d.querySelector('.nav-tab')).whiteSpace, 'normal');
+    });
+    check('active tab is announced with aria-current', () => {
+        eq(d.querySelector('.nav-tab.active').getAttribute('aria-current'), 'page');
+        ev("switchTab('income')");
+        eq(d.querySelector('.nav-tab[data-tab="income"]').getAttribute('aria-current'), 'page');
+        ok(!d.querySelector('.nav-tab[data-tab="dashboard"]').hasAttribute('aria-current'));
+        ev("switchTab('dashboard')");
+    });
+    check('header subtitle shows a live AD/BS date', () => {
+        contains(el('headerDate').textContent, 'Offline · AD · ');
+        contains(el('headerDate').textContent, String(new Date().getFullYear()));
+        ev('toggleCalendarMode()');
+        contains(el('headerDate').textContent, 'Offline · BS · ');
+        contains(el('headerDate').textContent, '2083');
+        ev('toggleCalendarMode()');
+        contains(el('headerDate').textContent, 'Offline · AD · ');
+    });
+    check('header controls have accessible names and mobile-collapsible labels', () => {
+        ok(d.querySelectorAll('.header-actions [aria-label]').length >= 8);
+        contains(css, '.header-actions .btn-label { display: none; }');
+    });
+
+    console.log('\n9. Final health');
     check('no uncaught errors after the full suite', () => eq(errors, []));
     check('localStorage contains a valid, restorable snapshot', () => {
         const parsed = JSON.parse(w.localStorage.getItem('personalOrganizerProData'));

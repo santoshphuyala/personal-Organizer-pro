@@ -1,3 +1,17 @@
+Personal Organizer Pro — v3.1 UI REFRESH (2026)
+================================================
+- Navigation is now a fixed 3-row x 2-column grid at EVERY screen width:
+  Dashboard / Income / Spending / To-Do / Shopping / Settings are all visible,
+  with no horizontal scrolling and wrapping tab labels.
+- Redesigned header (logo mark, live AD/BS date subtitle, glass action chips),
+  compact icon-only header controls on mobile with aria-label + title,
+  gradient canvas, refined typography, radii, shadows and spacing.
+- Cohesive stat-card palette, gradient buttons, softer form focus rings,
+  rounded tables / modals / alerts / insights / quick-action tiles, plus
+  dark-mode design tokens and reduced-motion support.
+- Accessible nav: aria-current="page", type="button", visible focus rings.
+- 5 new jsdom layout/accessibility checks (55 + 6 tests total).
+
 Personal Organizer Pro — v3.0 ADDITIONS (2026)
 ================================================
 (The v2.0 feature list / README draft follows below and is kept for reference.)
@@ -35,7 +49,7 @@ E. Recommended extras & fixes
      import, hashed PIN, backup validation, XSS escaping everywhere, local-time
      dates, fixed undo/redo, fixed quick actions, fixed bulk delete for tasks,
      fixed duplicate shopping expenses, unique IDs, dead beforeunload prompt
-     removed, and 50 jsdom regression tests (tests/run-tests.js).
+     removed, and 55 jsdom regression tests (tests/run-tests.js).
 
 ------------------------------------------------------------------------
 

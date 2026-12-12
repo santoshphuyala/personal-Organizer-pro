@@ -1,8 +1,18 @@
-# Personal Organizer Pro — v3.0
+# Personal Organizer Pro — v3.1
 
-A single-file, offline-capable personal finance and task organizer. Open `index.html` in any modern browser; all data stays in your browser's `localStorage`. v3.0 adds a full Bikram Sambat (BS) / Gregorian (AD) calendar, one-line **Smart Entry**, recurring entries, offline insights, and a long list of bug/security fixes.
+A single-file, offline-capable personal finance and task organizer. Open `index.html` in any modern browser; all data stays in your browser's `localStorage`. v3.0 added a full Bikram Sambat (BS) / Gregorian (AD) calendar, one-line **Smart Entry**, recurring entries, offline insights, and a long list of bug/security fixes. v3.1 refreshes the interface with a three-row, no-scroll navigation and a cohesive mobile-first design.
 
 > `Porg 7 new parts.html` is a frozen v2.0 snapshot kept for reference. **`index.html` is the app** — always open that one.
+
+---
+
+## What's new in v3.1 — UI refresh
+
+- **Three-row navigation on every screen**: Dashboard / Income / Spending / To-Do / Shopping / Settings are laid out in a fixed **3 rows × 2 columns** grid. The old horizontal-scrolling tab strip is gone; labels wrap instead of forcing sideways scrolling.
+- **Mobile-first header**: compact logo with a live `AD / BS` date subtitle, glassy action chips, and icon-only controls on small screens (each still has an accessible name and tooltip).
+- **Cohesive visual system**: soft gradient canvas, refined typography, consistent radii/shadows/spacing, a modern stat-card palette, gradient buttons, focused form fields, rounded tables, modals, alerts, insights and quick-action tiles — with dedicated dark-mode tokens.
+- **Accessibility & motion**: `aria-current="page"` on the active tab, explicit `type="button"` on nav buttons, visible `:focus-visible` rings, and `prefers-reduced-motion` support.
+- **Regression coverage**: 5 new jsdom checks assert the six-tab grid, computed `overflow-x: visible`, wrapping labels, `aria-current`, the live AD/BS subtitle and accessible header controls (55 + 6 tests total).
 
 ---
 
@@ -114,7 +124,7 @@ npm install
 npm test
 ```
 
-The tests load the real `index.html` in jsdom, verify all 2,400 calendar month lengths against the CSV, exercise the AD/BS pickers, Smart Entry parsing (English + Nepali), recurring rules, undo/redo, CSV round-trips, XSS escaping and PIN hashing.
+The tests load the real `index.html` in jsdom, verify all 2,400 calendar month lengths against the CSV, exercise the AD/BS pickers, Smart Entry parsing (English + Nepali), recurring rules, undo/redo, CSV round-trips, XSS escaping, PIN hashing, and the three-row responsive navigation.
 
 ---
 
@@ -124,7 +134,7 @@ Font Awesome 6.4.0 (icons), Chart.js (charts), jsPDF 2.5.1 (PDF export), SheetJS
 ## Developer info
 - **Developed by**: Santosh Phuyal
 - **Email**: XYZ@gmail.com · **Contact**: +977-123456789
-- **Version**: 3.0 (2026), built on v2.0 (2024)
+- **Version**: 3.1 (2026), built on v3.0 / v2.0 (2024)
 - **License**: MIT (see below)
 
 MIT License — Copyright (c) 2024 Santosh Phuyal. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
